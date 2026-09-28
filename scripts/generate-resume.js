@@ -110,7 +110,13 @@ document
   .font("Times-Roman")
   .fontSize(9.5)
   .fillColor(ink)
-  .text("FULL STACK DEVELOPER  |  MOBILE APP DEVELOPER", left, 58);
+  .text("FULL STACK DEVELOPER  |  MOBILE APP DEVELOPER  |  ", left, 58, {
+    continued: true,
+  })
+  .text("meetportfolio-delta.vercel.app", {
+    link: "https://meetportfolio-delta.vercel.app",
+    underline: true,
+  });
 
 sectionHeading("Career Objective");
 document
