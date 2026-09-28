@@ -1,0 +1,23 @@
+import "../styles/globals.css";
+import { ReactNode } from "react";
+import TransitionProvider from "../components/TransitionProvider";
+import PageTransition from "../components/PageTransition";
+
+export const metadata = {
+  title: "Meet Agrawal — Full Stack Developer",
+  description: "Full Stack Web Developer — React.js, Next.js, Node.js, MongoDB",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body className="bg-brand-black text-white antialiased">
+        <TransitionProvider>
+          <PageTransition>
+            {children}
+          </PageTransition>
+        </TransitionProvider>
+      </body>
+    </html>
+  );
+}

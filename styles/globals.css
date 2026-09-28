@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --brand-black: #050505;
+  --brand-black-soft: #0f0f10;
+  --brand-yellow: #FFD400;
+  --brand-yellow-soft: #ffdf5f;
+}
+
+html,body,#root{
+  height:100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body{
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 212, 0, 0.12), transparent 20%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.04), transparent 25%),
+    linear-gradient(180deg, #050505 0%, #090909 100%);
+  color:white;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+::selection {
+  background: rgba(255, 212, 0, 0.35);
+  color: #fff;
+}
+
+.container{max-width:1200px;margin:0 auto;padding:0 1rem}
+
+/* small utility for yellow accent */
+.accent { color: var(--brand-yellow) }
+
+section {
+  position: relative;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), transparent 18%, transparent 82%, rgba(255,255,255,0.01));
+  pointer-events: none;
+}
+
+/* Hero grid background */
+.hero-grid{
+  background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px;
+  transform-origin: center;
+}
+
+.hero-orb{width:80px;height:80px;border-radius:999px;background:radial-gradient(circle at 30% 30%, rgba(255,255,0,0.28), rgba(255,255,0,0.08) 35%, transparent 60%);position:fixed;z-index:5;left:0;top:0;mix-blend-mode:screen;pointer-events:none;transition:transform 0.12s linear;box-shadow:0 0 60px rgba(255,212,0,0.25)}
+
+.career-pill{color:var(--brand-yellow);font-weight:600}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
