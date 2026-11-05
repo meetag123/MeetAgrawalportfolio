@@ -12,22 +12,24 @@ export default function Typewriter({ text, speed = 60, startDelay = 0, className
   const [visible, setVisible] = useState("");
 
   useEffect(() => {
-    let mounted = true;
-    const startTimer = setTimeout(() => {
-      let i = 0;
-      const t = setInterval(() => {
-        if (!mounted) return;
-        setVisible((s) => s + text[i]);
-        i += 1;
-        if (i >= text.length) {
-          clearInterval(t);
+    let interval = 0;
+    setVisible("");
+    const startTimer = window.setTimeout(() => {
+      let index = 0;
+      interval = window.setInterval(() => {
+        if (index >= text.length) {
+          window.clearInterval(interval);
+          return;
         }
+        const next = text.slice(0, index + 1);
+        index += 1;
+        setVisible(next);
       }, speed);
     }, startDelay);
 
     return () => {
-      mounted = false;
-      clearTimeout(startTimer);
+      window.clearTimeout(startTimer);
+      window.clearInterval(interval);
     };
   }, [text, speed, startDelay]);
 

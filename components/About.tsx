@@ -8,8 +8,8 @@ export default function About() {
   const infolanze = experience.find((e) => e.company === "Infolanze");
   const serviots = experience.find((e) => e.company === "Serviots");
   return (
-    <section id="about" className="py-24">
-      <div className="container mx-auto px-6">
+    <section id="about" className="relative z-10 py-24">
+      <div className="container relative mx-auto px-6">
         <div className="md:flex md:items-center md:gap-12">
           <div className="flex-1">
             <motion.h3
@@ -62,7 +62,7 @@ export default function About() {
                 <strong>
                   <Typewriter text="Infolanze" startDelay={0} />
                 </strong>{" "}
-                from <strong>Mar 2024 — Jan 2025</strong>, and I am currently
+                from <strong>{infolanze?.dates ?? "Mar 2024 — Jan 2025"}</strong>, and I am currently
                 working as a{" "}
                 <strong>Full Stack Developer + Mobile App Developer</strong> at{" "}
                 <strong>

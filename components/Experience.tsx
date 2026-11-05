@@ -4,7 +4,7 @@ import { experience } from "../data/experience";
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24">
+    <section id="experience" className="relative z-10 py-24">
       <div className="container mx-auto px-6">
         <motion.h3
           initial={{ y: -30, opacity: 0 }}

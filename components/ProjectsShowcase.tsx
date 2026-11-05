@@ -4,7 +4,7 @@ import ProjectCard from "./ProjectCard";
 
 export default function ProjectsShowcase() {
   return (
-    <section id="projects" className="py-24">
+    <section id="projects" className="relative z-10 py-24">
       <div className="container mx-auto px-6">
         <div className="mb-10 max-w-2xl">
           <p className="text-sm uppercase tracking-[0.28em] text-brand-yellow">

@@ -1,9 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import OrbitalBalls from "./OrbitalBalls";
-import Galaxy from "./Galaxy";
-
 export default function Hero() {
   const career = ["INFOLANZE", "SERVIOTS"];
   const [showSecond, setShowSecond] = useState(false);
@@ -15,30 +12,10 @@ export default function Hero() {
 
   return (
     <section
-      className="relative min-h-screen overflow-hidden flex items-center pt-28 md:pt-32"
-      style={{
-        background:
-          "radial-gradient(ellipse at 78% 48%, rgba(81, 105, 164, 0.12), transparent 38%), linear-gradient(110deg, #11110e 0%, #090909 54%, #10111a 100%)",
-      }}
+      id="hero"
+      className="relative z-10 flex min-h-screen items-center pt-28 md:pt-32"
     >
-      <Galaxy
-        mouseRepulsion
-        mouseInteraction
-        density={1}
-        glowIntensity={0.3}
-        saturation={0}
-        hueShift={140}
-        twinkleIntensity={0.3}
-        rotationSpeed={0.1}
-        repulsionStrength={2}
-        autoCenterRepulsion={0}
-        starSpeed={0.5}
-        speed={1}
-      />
-
-      <OrbitalBalls />
-
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container relative mx-auto px-6">
         <div className="max-w-5xl">
           <motion.div
             initial={{ opacity: 0, x: -12 }}
