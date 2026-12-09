@@ -1,6 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Galaxy from "./Galaxy";
+
 export default function Hero() {
   const career = ["INFOLANZE", "SERVIOTS"];
   const [showSecond, setShowSecond] = useState(false);
@@ -13,112 +15,103 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative z-10 flex min-h-screen items-center pt-28 md:pt-32"
+      className="relative flex min-h-screen items-center overflow-hidden pt-28 md:pt-32"
+      style={{
+        background:
+          "radial-gradient(ellipse at 78% 48%, rgba(81, 105, 164, 0.12), transparent 38%), linear-gradient(110deg, #11110e 0%, #090909 54%, #10111a 100%)",
+      }}
     >
-      <div className="container relative mx-auto px-6">
-        <div className="max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, x: -12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-amber-200/80"
+      <Galaxy
+        mouseRepulsion
+        mouseInteraction
+        density={1}
+        glowIntensity={0.28}
+        saturation={0}
+        hueShift={140}
+        twinkleIntensity={0.28}
+        rotationSpeed={0.08}
+        repulsionStrength={1.6}
+        autoCenterRepulsion={0}
+        starSpeed={0.4}
+        speed={0.9}
+      />
+
+      <div className="container relative z-10 mx-auto px-6">
+        <div className="max-w-4xl">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-white/55"
           >
-            <span className="h-px w-8 bg-amber-300" />
+            <span className="h-px w-8 bg-brand-yellow" />
             Full Stack + Mobile Engineer
-          </motion.div>
-          <div className="overflow-hidden">
-            <motion.h1 className="text-[clamp(4rem,10vw,11rem)] leading-[0.82] font-extrabold tracking-[-0.08em] text-white">
-              <motion.span
-                initial={{ y: 70, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.7, delay: 1.05, ease: "easeOut" }}
-                className="block"
-              >
-                MEET
-              </motion.span>
-              <motion.span
-                initial={{ y: 70, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.7, delay: 1.42, ease: "easeOut" }}
-                className="block bg-gradient-to-r from-white via-amber-100 to-amber-400 bg-clip-text text-transparent"
-              >
-                AGRAWAL
-              </motion.span>
-            </motion.h1>
-          </div>
+          </motion.p>
 
-          <div className="mt-4">
-            <motion.div
-              initial={{ y: 32, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.65, delay: 1.82, ease: "easeOut" }}
-              className="max-w-[580px] text-[clamp(1.5rem,2.4vw,2.5rem)] font-semibold tracking-[-0.04em] text-white/95"
-            >
-              Full Stack Developer + Mobile App Developer
-            </motion.div>
-            <motion.div
-              initial={{ y: 24, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.65, delay: 2.18, ease: "easeOut" }}
-              className="mt-3 max-w-[540px] text-[clamp(1rem,1.3vw,1.35rem)] leading-relaxed text-white/70"
-            >
-              I bring 2 years of hands-on experience building responsive web
-              products, scalable backend systems, and polished mobile-first
-              experiences for real business use cases.
-            </motion.div>
-          </div>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.12 }}
+            className="text-[clamp(3.2rem,8vw,7.5rem)] font-extrabold leading-[0.9] tracking-[-0.06em]"
+          >
+            Meet Agrawal
+          </motion.h1>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 md:gap-6">
-            <motion.a
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.28 }}
+            className="mt-6 max-w-xl text-lg leading-relaxed text-white/70 md:text-xl"
+          >
+            I design and ship production web and mobile products — clean
+            interfaces, reliable APIs, and delivery that holds up in real
+            business use.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.42 }}
+            className="mt-10 flex flex-wrap items-center gap-3"
+          >
+            <a
               href="#projects"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="interactive px-6 py-3 bg-brand-yellow text-black font-semibold rounded-md shadow-md"
+              className="interactive rounded-full bg-brand-yellow px-6 py-3 text-sm font-semibold text-black"
             >
-              VIEW MY WORK
-            </motion.a>
-            <motion.a
+              View selected work
+            </a>
+            <a
               href="mailto:agrawalmeet659@gmail.com"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="interactive px-6 py-3 border border-white/10 rounded-md"
+              className="interactive rounded-full border border-white/15 px-6 py-3 text-sm text-white/85 hover:border-white/40"
             >
-              LET'S TALK
-            </motion.a>
-            <motion.a
+              Get in touch
+            </a>
+            <a
               href="/Meet-Agrawal-Resume.pdf"
               download
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="interactive px-6 py-3 border border-brand-yellow/30 text-brand-yellow rounded-md"
+              className="interactive rounded-full border border-brand-yellow/30 px-6 py-3 text-sm text-brand-yellow hover:bg-brand-yellow/10"
             >
-              DOWNLOAD CV
-            </motion.a>
-          </div>
+              Download CV
+            </a>
+          </motion.div>
 
-          <div className="mt-12 text-sm text-white/60 flex flex-wrap items-center gap-4">
-            <motion.div
-              initial={{ y: -12, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.5 }}
-              className="career-pill bg-black/40 border border-white/5 px-4 py-2 rounded"
-            >
+          <div className="mt-12 flex flex-wrap items-center gap-3 text-sm text-white/55">
+            <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5">
               {career[0]}
-            </motion.div>
-            <div className="text-brand-yellow font-mono">→</div>
+            </span>
+            <span className="text-brand-yellow">→</span>
             <AnimatePresence>
               {showSecond && (
-                <motion.div
-                  initial={{ y: -12, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -8, opacity: 0 }}
-                  className="career-pill bg-black/40 border border-white/5 px-4 py-2 rounded"
+                <motion.span
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="rounded-full border border-brand-yellow/25 bg-brand-yellow/10 px-4 py-1.5 text-brand-yellow"
                 >
                   {career[1]}
-                </motion.div>
+                </motion.span>
               )}
             </AnimatePresence>
-            <div className="text-white/50 ml-2">Jan 2025 — Present</div>
+            <span>Jan 2025 — Present</span>
           </div>
         </div>
       </div>

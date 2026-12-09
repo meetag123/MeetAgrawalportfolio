@@ -24,11 +24,11 @@ export default function Navbar() {
           MEET AGRAWAL
         </Link>
         <div className="hidden md:flex gap-4 text-sm text-white/80">
-          <Link href="#about">About</Link>
-          <Link href="#experience">Experience</Link>
-          <Link href="#skills">Skills</Link>
-          <Link href="#projects">Projects</Link>
-          <Link href="#contact">Contact</Link>
+          <Link href="/#about">About</Link>
+          <Link href="/#experience">Experience</Link>
+          <Link href="/#skills">Skills</Link>
+          <Link href="/#projects">Projects</Link>
+          <Link href="/#contact">Contact</Link>
         </div>
         <button onClick={() => setOpen(!open)} className="md:hidden ml-2 p-2">
           <div className="w-6 h-0.5 bg-white/90 mb-1" />
@@ -56,30 +56,30 @@ export default function Navbar() {
         <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center">
           <div className="text-center">
             <div className="text-3xl mb-6">
-              <Link href="#about" onClick={() => setOpen(false)}>
+              <Link href="/#about" onClick={() => setOpen(false)}>
                 About
               </Link>
             </div>
             <div className="text-3xl mb-6">
-              <Link href="#experience" onClick={() => setOpen(false)}>
+              <Link href="/#experience" onClick={() => setOpen(false)}>
                 Experience
               </Link>
             </div>
             <div className="text-3xl mb-6">
-              <Link href="#skills" onClick={() => setOpen(false)}>
+              <Link href="/#skills" onClick={() => setOpen(false)}>
                 Skills
               </Link>
             </div>
             <div className="text-3xl mb-6">
-              <Link href="#projects" onClick={() => setOpen(false)}>
+              <Link href="/#projects" onClick={() => setOpen(false)}>
                 Projects
               </Link>
             </div>
             <div className="text-3xl mb-6">
-              <Link href="#contact" onClick={() => setOpen(false)}>
+              <Link href="/#contact" onClick={() => setOpen(false)}>
                 Contact
               </Link>
-            </div>
+              </div>
             <div className="mt-6">
               <a
                 href="mailto:agrawalmeet659@gmail.com"

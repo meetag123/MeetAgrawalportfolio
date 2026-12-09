@@ -2,107 +2,89 @@
 import { motion } from "framer-motion";
 import { Linkedin } from "lucide-react";
 import { experience } from "../data/experience";
-import Typewriter from "./Typewriter";
 
 export default function About() {
   const infolanze = experience.find((e) => e.company === "Infolanze");
   const serviots = experience.find((e) => e.company === "Serviots");
+
   return (
     <section id="about" className="relative z-10 py-24">
-      <div className="container relative mx-auto px-6">
-        <div className="md:flex md:items-center md:gap-12">
-          <div className="flex-1">
+      <div className="container mx-auto px-6">
+        <div className="grid items-start gap-12 lg:grid-cols-[1.4fr_0.8fr]">
+          <div>
+            <p className="text-sm uppercase tracking-[0.28em] text-brand-yellow">
+              About
+            </p>
             <motion.h3
-              initial={{ y: -40, opacity: 0 }}
+              initial={{ y: 20, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="text-5xl font-extrabold leading-tight"
+              viewport={{ once: true }}
+              className="mt-4 text-4xl font-bold tracking-tight md:text-5xl"
             >
-              Full Stack
+              Full stack developer
               <br />
-              Web Developer
+              for product teams
             </motion.h3>
-            <motion.p
-              initial={{ y: -20, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.08 }}
-              className="mt-6 text-lg text-white/80 max-w-2xl"
-            >
-              I am a full-stack developer with 2 years of professional
-              experience, building modern web and mobile interfaces, APIs, and
-              scalable product features for business-critical applications. My
-              work combines clean architecture, responsive UI, and practical
-              delivery across client work.
-            </motion.p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
+              I build modern web and mobile products with a focus on clean
+              architecture, responsive UI, and practical delivery. Two years of
+              professional work across client platforms, APIs, and
+              production-ready features.
+            </p>
 
-            <motion.div
-              initial={{ y: -16, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.12 }}
-              className="mt-6 flex flex-wrap items-center gap-4"
-            >
-              <div className="bg-black/50 border border-white/5 px-4 py-2 rounded">
-                <div className="text-sm text-white/70">Experience</div>
-                <div className="font-bold text-xl">2 Years</div>
+            <div className="mt-8 grid max-w-lg grid-cols-2 gap-3">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4">
+                <div className="text-xs uppercase tracking-[0.18em] text-white/40">
+                  Experience
+                </div>
+                <div className="mt-2 text-xl font-semibold">2 years</div>
               </div>
-              <div className="bg-black/50 border border-white/5 px-4 py-2 rounded">
-                <div className="text-sm text-white/70">Focus</div>
-                <div className="font-bold text-xl">Full Stack + Mobile</div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ y: -8, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.18 }}
-              className="mt-8"
-            >
-              <p className="text-white/70 max-w-2xl">
-                I worked as a Full Stack Developer at{" "}
-                <strong>
-                  <Typewriter text="Infolanze" startDelay={0} />
-                </strong>{" "}
-                from <strong>{infolanze?.dates ?? "Mar 2024 — Jan 2025"}</strong>, and I am currently
-                working as a{" "}
-                <strong>Full Stack Developer + Mobile App Developer</strong> at{" "}
-                <strong>
-                  <Typewriter text="Serviots" startDelay={1400} />
-                </strong>{" "}
-                since <strong>Jan 2025</strong>.
-              </p>
-            </motion.div>
-          </div>
-          <div className="mt-10 md:mt-0 md:w-1/3">
-            <div className="bg-gradient-to-br from-white/3 to-black p-6 rounded-lg border border-white/5">
-              <div className="text-sm text-white/70">Contact</div>
-              <div className="font-semibold mt-2">agrawalmeet659@gmail.com</div>
-              <div className="text-white/70 mt-2">+91 9016578395</div>
-              <div className="mt-4 flex flex-col gap-3">
-                <a
-                  href="/Meet-Agrawal-Resume.pdf"
-                  download
-                  className="inline-block px-4 py-2 bg-brand-yellow text-black rounded-sm text-center font-medium"
-                >
-                  Download CV
-                </a>
-                <a
-                  href="mailto:agrawalmeet659@gmail.com"
-                  className="inline-block px-4 py-2 border border-white/10 rounded-sm text-center"
-                >
-                  Get in touch
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/meet-agrawal-b82669258/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2 border border-white/10 rounded-sm text-center hover:border-brand-yellow/60 hover:text-brand-yellow transition-colors"
-                >
-                  <Linkedin size={16} aria-hidden="true" />
-                  LinkedIn profile
-                </a>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4">
+                <div className="text-xs uppercase tracking-[0.18em] text-white/40">
+                  Focus
+                </div>
+                <div className="mt-2 text-xl font-semibold">Web + Mobile</div>
               </div>
             </div>
+
+            <p className="mt-8 max-w-2xl text-white/55">
+              Previously at {infolanze?.company} ({infolanze?.dates}). Currently
+              at {serviots?.company} as Full Stack + Mobile App Developer since
+              Jan 2025.
+            </p>
           </div>
+
+          <aside className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <div className="text-xs uppercase tracking-[0.2em] text-white/40">
+              Contact
+            </div>
+            <div className="mt-4 font-medium">agrawalmeet659@gmail.com</div>
+            <div className="mt-2 text-white/60">+91 9016578395</div>
+            <div className="mt-6 flex flex-col gap-2">
+              <a
+                href="/Meet-Agrawal-Resume.pdf"
+                download
+                className="rounded-full bg-brand-yellow px-4 py-2.5 text-center text-sm font-semibold text-black"
+              >
+                Download CV
+              </a>
+              <a
+                href="mailto:agrawalmeet659@gmail.com"
+                className="rounded-full border border-white/10 px-4 py-2.5 text-center text-sm hover:border-white/30"
+              >
+                Get in touch
+              </a>
+              <a
+                href="https://www.linkedin.com/in/meet-agrawal-b82669258/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm hover:border-brand-yellow/50 hover:text-brand-yellow"
+              >
+                <Linkedin size={16} aria-hidden="true" />
+                LinkedIn
+              </a>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

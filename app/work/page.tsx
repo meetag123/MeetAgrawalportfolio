@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { projects } from '../../data/projects'
 
+const CASE_STUDIES = new Set(['maha-royal', 'nuvano', 'servirx'])
+
 export default function WorkPage(){
   return (
     <main className="min-h-screen py-28">
@@ -16,7 +18,8 @@ export default function WorkPage(){
           {projects.map((project, index) => (
             <Link
               key={project.slug}
-              href={`/work/${project.slug}`}
+              href={CASE_STUDIES.has(project.slug) ? `/work/${project.slug}` : project.url || `/work/${project.slug}`}
+              target={CASE_STUDIES.has(project.slug) ? undefined : '_blank'}
               className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-transform duration-300 hover:-translate-y-1 hover:border-brand-yellow/30"
             >
               <div className={`absolute inset-0 bg-gradient-to-br ${project.accent || 'from-yellow-400/10 via-transparent to-transparent'}`} />

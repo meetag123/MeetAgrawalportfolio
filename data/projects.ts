@@ -13,12 +13,28 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: 'Client Portal',
+    slug: 'client-portal',
+    url: 'https://client-portal.nuvano.qzz.io/events/setup/custom/venue',
+    description: 'Independent 3D venue builder where clients design a space, place furniture, and receive an instant quote for the layout.',
+    technologies: ['Three.js', 'React', 'TypeScript', 'Node.js'],
+    year: '2025',
+    role: 'Independent full-stack product',
+    category: '3D Product Experience',
+    accent: 'from-sky-400/20 via-indigo-500/10 to-transparent',
+    highlights: [
+      'Built a 3D venue canvas so clients can shape rooms in real time.',
+      'Enabled furniture placement, layout review, and quote generation.',
+      'Delivered the full product independently across frontend, 3D, and Node APIs.'
+    ]
+  },
+  {
     title: 'Maha Royal',
     slug: 'maha-royal',
     url: 'https://www.maharoyal.com/en',
     description: 'Premium agritech brand platform focused on sustainable agriculture, export business positioning, and a polished B2B digital presence.',
     technologies: ['Next.js', 'React', 'Responsive UI', 'Brand UX'],
-    year: '2024',
+    year: '2025',
     role: 'Frontend experience & product design implementation',
     category: 'Brand Experience',
     accent: 'from-yellow-400/25 via-yellow-300/10 to-transparent',
@@ -34,7 +50,7 @@ export const projects: Project[] = [
     url: 'https://nuvano.io/',
     description: 'Workforce operations platform helping teams improve scheduling visibility, task coordination, and operational workflows across daily activities.',
     technologies: ['React', 'Dashboards', 'Workflow UX', 'API Integration'],
-    year: '2024',
+    year: '2025',
     role: 'Product-focused frontend development',
     category: 'Operations Platform',
     accent: 'from-cyan-400/20 via-sky-500/10 to-transparent',
@@ -98,7 +114,7 @@ export const projects: Project[] = [
     url: 'https://hydropod.in/',
     description: 'Customized e-commerce storefront and product experience focused on better online performance, user experience, and mobile-ready shopping.',
     technologies: ['Shopify', 'HTML', 'CSS', 'JavaScript', 'UX Design'],
-    year: '2025',
+    year: '2024',
     role: 'E-commerce and storefront customization',
     category: 'E-commerce Experience',
     accent: 'from-orange-400/20 via-amber-500/10 to-transparent',
