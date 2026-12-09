@@ -259,7 +259,8 @@ export default function OrbitalBalls() {
     const observer = new ResizeObserver(resize);
     observer.observe(field);
     resize();
-    window.addEventListener("scroll", placeFloor, { passive: true });
+    const onScroll = () => placeFloor();
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointerdown", handlePointerDown);
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("pointerup", handlePointerUp);
@@ -269,7 +270,7 @@ export default function OrbitalBalls() {
     return () => {
       window.cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener("scroll", placeFloor);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", handlePointerUp);
