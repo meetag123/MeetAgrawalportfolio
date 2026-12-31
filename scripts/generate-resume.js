@@ -67,7 +67,7 @@ function experience(role, company, dates, details) {
   document.moveDown(0.35);
 }
 
-function project(name, description, details, technologies) {
+function project(name, description, details, technologies, website) {
   document
     .font("Times-Bold")
     .fontSize(10)
@@ -81,13 +81,20 @@ function project(name, description, details, technologies) {
     .text(description, left + 8, document.y, { width: width - 8, lineGap: 1 });
   document.moveDown(0.12);
   details.forEach((detail) => bullet(detail));
-  document
-    .font("Times-Roman")
-    .fontSize(9)
-    .fillColor(muted)
-    .text(`Technology: ${technologies}`, left + 18, document.y, {
+  document.font("Times-Roman").fontSize(9).fillColor(muted);
+  if (technologies) {
+    document.text(`Technology: ${technologies}`, left + 18, document.y, {
       width: width - 18,
     });
+  }
+  if (website) {
+    document
+      .text("Website: ", left + 18, document.y, { continued: true })
+      .text(new URL(website).hostname.replace("www.", ""), {
+        link: website,
+        underline: true,
+      });
+  }
   document.moveDown(0.48);
 }
 
@@ -138,7 +145,7 @@ experience(
   [
     "Develop web and mobile product features using React.js, Next.js, and React Native, from interface implementation through API integration.",
     "Build and integrate REST APIs and backend workflows with Node.js, Express, and MongoDB to support product functionality and data handling.",
-    "Deliver dashboards and client-facing workflows across ServiRx, Nuvano, and Maha Royal, spanning healthcare operations, workforce coordination, and agritech.",
+    "Deliver dashboards and client-facing workflows across ServiRx and Nuvano, spanning healthcare operations and workforce coordination.",
     "Contribute across the product lifecycle, including responsive UI, workflow refinement, and deployment-oriented implementation using AWS and modern web tooling.",
   ],
 );
@@ -170,6 +177,17 @@ sectionHeading("Skills");
 document.addPage();
 sectionHeading("Projects");
 project(
+  "Mangal Weds – Digital Invitation Business (Owner)",
+  "My own business selling animated digital invitations for weddings, engagements, and baby showers, ordered and shared on WhatsApp.",
+  [
+    "Own the product end to end: design, development, client management, and delivery.",
+    "Created 23 animated invitation designs, each with a live demo clients can try before ordering.",
+    "Built WhatsApp replies, live countdowns, event maps, photo galleries, and background music into the invitations.",
+  ],
+  null,
+  "https://www.mangalweds.in/",
+);
+project(
   "ServiRx – Pharmacy Operations Platform",
   "Healthcare SaaS focused on pharmacy operations, inventory workflows, and clear day-to-day management.",
   [
@@ -188,16 +206,6 @@ project(
     "Integrated API-driven interface workflows with emphasis on usability and clear information hierarchy.",
   ],
   "React, API integration, workflow UX",
-);
-project(
-  "Maha Royal – Agritech Brand Platform",
-  "Digital presence for a premium agritech brand focused on sustainable agriculture and export business.",
-  [
-    "Implemented a responsive brand experience presenting the business and its agriculture and export focus.",
-    "Created clear page layouts and business storytelling to support a polished, trustworthy B2B presence.",
-    "Focused on responsive behavior, brand presentation, and straightforward navigation across devices.",
-  ],
-  "Next.js, React, responsive UI, brand UX",
 );
 
 sectionHeading("Education and Qualifications");

@@ -1,52 +1,67 @@
-"use client"
-import { motion } from 'framer-motion'
-import Link from 'next/link'
-import { projects } from '../../data/projects'
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import Reveal from "../../components/Reveal";
+import VenueScene from "../../components/VenueScene";
+import { projects } from "../../data/projects";
 
-const CASE_STUDIES = new Set(['maha-royal', 'nuvano', 'servirx'])
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Web apps, SaaS products and storefronts built by Meet Agrawal with React, Next.js and Node.js.",
+};
 
-export default function WorkPage(){
+export default function WorkPage() {
   return (
-    <main className="min-h-screen py-28">
-      <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.6}} className="container px-6">
-        <div className="mb-12 max-w-2xl">
-          <p className="text-sm uppercase tracking-[0.28em] text-brand-yellow">Selected work</p>
-          <h1 className="mt-4 text-5xl md:text-6xl font-extrabold tracking-[-0.05em]">Projects</h1>
-        </div>
+    <main className="pb-24 pt-28 md:pt-36">
+      <div className="wrap">
+        <Reveal>
+          <h1 className="font-display text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[0.98] tracking-[-0.045em]">
+            All projects
+          </h1>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div className="mt-12 grid gap-x-6 gap-y-14 md:mt-16 md:grid-cols-2">
           {projects.map((project, index) => (
-            <Link
-              key={project.slug}
-              href={CASE_STUDIES.has(project.slug) ? `/work/${project.slug}` : project.url || `/work/${project.slug}`}
-              target={CASE_STUDIES.has(project.slug) ? undefined : '_blank'}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-transform duration-300 hover:-translate-y-1 hover:border-brand-yellow/30"
-            >
-              <div className={`absolute inset-0 bg-gradient-to-br ${project.accent || 'from-yellow-400/10 via-transparent to-transparent'}`} />
-              <div className="relative">
-                <div className="flex items-center justify-between gap-3 text-[10px] uppercase tracking-[0.22em] text-white/55">
-                  <span>{index + 1 < 10 ? `0${index + 1}` : index + 1}</span>
-                  <span>{project.category}</span>
-                </div>
-                <h2 className="mt-6 text-2xl font-semibold leading-tight">{project.title}</h2>
-                <p className="mt-4 text-white/70 leading-relaxed">{project.description}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {(project.technologies || []).slice(0, 3).map((tech) => (
-                    <span key={tech} className="rounded-full border border-white/10 bg-black/20 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-white/70">
-                      {tech}
+            <Reveal key={project.slug} delay={(index % 2) * 0.08}>
+              <Link
+                href={`/work/${project.slug}`}
+                className="group block transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                <div className="flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl bg-brand-panel">
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt=""
+                      width={1440}
+                      height={900}
+                      priority={index < 2}
+                      sizes="(min-width: 768px) 600px, 92vw"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  ) : project.slug === "client-portal" ? (
+                    <div className="w-full p-6">
+                      <VenueScene />
+                    </div>
+                  ) : (
+                    <span className="flex h-full w-full items-end bg-brand-yellow p-6 font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.92] tracking-[-0.05em] text-brand-black md:p-8">
+                      {project.title}
                     </span>
-                  ))}
+                  )}
                 </div>
-                <div className="mt-6 text-sm text-brand-yellow">View project →</div>
-              </div>
-            </Link>
+                <h2 className="mt-5 font-display text-3xl font-bold tracking-[-0.03em]">
+                  <span className="link-draw group-hover:[background-size:100%_1.5px]">
+                    {project.title}
+                  </span>
+                </h2>
+                <p className="mt-2 max-w-[34rem] text-lg leading-relaxed text-white/75">
+                  {project.description}
+                </p>
+              </Link>
+            </Reveal>
           ))}
         </div>
-
-        <div className="mt-10">
-          <Link href="/" className="px-4 py-2 bg-brand-yellow text-black rounded">Back Home</Link>
-        </div>
-      </motion.div>
+      </div>
     </main>
-  )
+  );
 }

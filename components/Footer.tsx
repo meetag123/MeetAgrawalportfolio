@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { profile } from "../data/profile";
 
 export default function Footer() {
   const reduceMotion = useReducedMotion();
@@ -19,20 +20,28 @@ export default function Footer() {
   return (
     <motion.footer
       animate={{
-        backgroundColor: highFiveLanded ? "#FFD400" : "#050505",
-        color: highFiveLanded ? "#050505" : "#FFFFFF",
+        backgroundColor: highFiveLanded ? "#FFD400" : "#0a0a0b",
+        color: highFiveLanded ? "#0a0a0b" : "#FFFFFF",
       }}
       transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }}
       className={`border-t py-8 ${highFiveLanded ? "border-black/10" : "border-white/5"}`}
     >
-      <div
-        className={`container mx-auto text-center ${highFiveLanded ? "text-black/70" : "text-white/70"}`}
-      >
-        <div className="font-semibold">
-          Meet Agrawal — Full Stack Web Developer
-        </div>
-        <div className="mt-2 text-sm">
-          © {new Date().getFullYear()} Meet Agrawal. All rights reserved.
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[15px]">
+        <p>
+          © {new Date().getFullYear()} {profile.name}
+        </p>
+        <div className="flex gap-6">
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="link-draw"
+          >
+            LinkedIn
+          </a>
+          <a href={profile.resume} download className="link-draw">
+            Download CV
+          </a>
         </div>
       </div>
     </motion.footer>

@@ -1,119 +1,90 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { profile } from "../data/profile";
 import Galaxy from "./Galaxy";
+import ProjectDeck from "./ProjectDeck";
+import { ease } from "./Reveal";
+
+const headline = ["I build web and", "mobile apps for", "growing", "businesses."];
+
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay, ease },
+});
 
 export default function Hero() {
-  const career = ["INFOLANZE", "SERVIOTS"];
-  const [showSecond, setShowSecond] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setShowSecond(true), 1600);
-    return () => clearTimeout(t);
-  }, []);
-
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden pt-28 md:pt-32"
-      style={{
-        background:
-          "radial-gradient(ellipse at 78% 48%, rgba(81, 105, 164, 0.12), transparent 38%), linear-gradient(110deg, #11110e 0%, #090909 54%, #10111a 100%)",
-      }}
+      className="relative flex min-h-[100svh] items-center overflow-hidden pb-14 pt-24"
     >
       <Galaxy
-        mouseRepulsion
-        mouseInteraction
-        density={1}
         glowIntensity={0.28}
-        saturation={0}
-        hueShift={140}
-        twinkleIntensity={0.28}
-        rotationSpeed={0.08}
+        hueShift={50}
+        rotationSpeed={0.02}
         repulsionStrength={1.6}
-        autoCenterRepulsion={0}
         starSpeed={0.4}
         speed={0.9}
       />
 
-      <div className="container relative z-10 mx-auto px-6">
-        <div className="max-w-4xl">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-white/55"
-          >
-            <span className="h-px w-8 bg-brand-yellow" />
-            Full Stack + Mobile Engineer
+      <div className="wrap relative grid items-center gap-14 lg:grid-cols-[1.08fr_1fr] lg:gap-12">
+        <div>
+          <motion.p {...rise(0.05)} className="text-lg text-white/75">
+            Meet Agrawal, full stack and mobile developer
           </motion.p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.12 }}
-            className="text-[clamp(3.2rem,8vw,7.5rem)] font-extrabold leading-[0.9] tracking-[-0.06em]"
+          <h1
+            aria-label={headline.join(" ")}
+            className="mt-5 font-display text-[clamp(2.4rem,5.1vw,4.6rem)] font-bold leading-[1.02] tracking-[-0.04em]"
           >
-            Meet Agrawal
-          </motion.h1>
+            {headline.map((line, index) => (
+              <span
+                key={line}
+                aria-hidden="true"
+                className="-mb-[0.14em] block overflow-hidden pb-[0.14em]"
+              >
+                <motion.span
+                  initial={{ y: "115%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.12 + index * 0.1, ease }}
+                  className={`block ${index >= 2 ? "text-brand-yellow" : ""}`}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.28 }}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-white/70 md:text-xl"
+            {...rise(0.5)}
+            className="mt-6 max-w-[34rem] text-lg leading-relaxed text-white/75"
           >
-            I design and ship production web and mobile products — clean
-            interfaces, reliable APIs, and delivery that holds up in real
-            business use.
+            From the first screen to the API behind it. I have shipped pharmacy
+            software, workforce tools and a 3D venue planner, and I run my own
+            digital invitation business.
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.42 }}
-            className="mt-10 flex flex-wrap items-center gap-3"
-          >
-            <a
-              href="#projects"
-              className="interactive rounded-full bg-brand-yellow px-6 py-3 text-sm font-semibold text-black"
-            >
-              View selected work
+          <motion.div {...rise(0.62)} className="mt-9 flex flex-wrap gap-3">
+            <a href={`mailto:${profile.email}`} className="btn btn-primary">
+              Discuss your project
+              <ArrowUpRight size={18} aria-hidden="true" />
             </a>
-            <a
-              href="mailto:agrawalmeet659@gmail.com"
-              className="interactive rounded-full border border-white/15 px-6 py-3 text-sm text-white/85 hover:border-white/40"
-            >
-              Get in touch
-            </a>
-            <a
-              href="/Meet-Agrawal-Resume.pdf"
-              download
-              className="interactive rounded-full border border-brand-yellow/30 px-6 py-3 text-sm text-brand-yellow hover:bg-brand-yellow/10"
-            >
-              Download CV
+            <a href="#projects" className="btn btn-ghost">
+              See my work
             </a>
           </motion.div>
-
-          <div className="mt-12 flex flex-wrap items-center gap-3 text-sm text-white/55">
-            <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5">
-              {career[0]}
-            </span>
-            <span className="text-brand-yellow">→</span>
-            <AnimatePresence>
-              {showSecond && (
-                <motion.span
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="rounded-full border border-brand-yellow/25 bg-brand-yellow/10 px-4 py-1.5 text-brand-yellow"
-                >
-                  {career[1]}
-                </motion.span>
-              )}
-            </AnimatePresence>
-            <span>Jan 2025 — Present</span>
-          </div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.35, ease }}
+          className="min-w-0"
+        >
+          <ProjectDeck />
+        </motion.div>
       </div>
     </section>
   );

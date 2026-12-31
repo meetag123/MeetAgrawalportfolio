@@ -1,95 +1,59 @@
 "use client";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { experience } from "../data/experience";
+import Reveal from "./Reveal";
+
+const roles = [...experience].reverse();
 
 export default function Experience() {
-  const roles = [...experience].reverse();
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 0.75", "end 0.6"],
+  });
+  const drawn = useSpring(scrollYProgress, { stiffness: 140, damping: 28 });
 
   return (
-    <section id="experience" className="relative z-10 py-24">
-      <div className="container mx-auto px-6">
-        <div className="mb-14 max-w-2xl">
-          <p className="text-sm uppercase tracking-[0.28em] text-brand-yellow">
-            Career
-          </p>
-          <h3 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
-            Experience
-          </h3>
-          <p className="mt-4 max-w-lg text-white/55">
-            Two years delivering product work across web, APIs, and mobile —
-            from first role to current full-stack ownership.
-          </p>
-        </div>
+    <section id="experience" className="py-20 md:py-28">
+      <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.7fr]">
+        <Reveal className="self-start lg:sticky lg:top-28">
+          <h2 className="h-section">Where I have worked</h2>
+        </Reveal>
 
-        <div className="relative">
-          <div className="absolute bottom-4 left-4 top-4 hidden w-px bg-gradient-to-b from-brand-yellow/70 via-white/15 to-transparent md:block" />
-
-          <div className="space-y-6">
-            {roles.map((role, index) => {
-              const current = role.company === "Serviots";
-              return (
-                <motion.article
-                  key={role.company}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className="relative md:pl-14"
-                >
-                  <span
-                    className={`absolute left-[9px] top-8 hidden h-3.5 w-3.5 rounded-full border-2 md:block ${
-                      current
-                        ? "border-brand-yellow bg-brand-yellow shadow-[0_0_16px_rgba(255,212,0,0.55)]"
-                        : "border-white/40 bg-[#090909]"
-                    }`}
-                  />
-
-                  <div
-                    className={`rounded-2xl border p-6 md:p-8 ${
-                      current
-                        ? "border-brand-yellow/25 bg-brand-yellow/[0.05]"
-                        : "border-white/10 bg-white/[0.03]"
-                    }`}
-                  >
-                    <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-3">
-                          <h4 className="text-xl font-semibold md:text-2xl">
-                            {role.role}
-                          </h4>
-                          {current && (
-                            <span className="rounded-full border border-brand-yellow/30 bg-brand-yellow/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-yellow">
-                              Current
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-2 text-white/70">{role.company}</p>
-                      </div>
-                      <p className="shrink-0 text-sm text-white/45 md:pt-1">
-                        {role.dates}
-                      </p>
-                    </div>
-
-                    <p className="mt-5 max-w-3xl leading-relaxed text-white/70">
-                      {role.summary}
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {role.technologies?.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-white/10 bg-black/30 px-3 py-1 text-xs text-white/70"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.article>
-              );
-            })}
+        <ol ref={ref} className="relative space-y-16 pl-8 md:pl-12">
+          <div aria-hidden="true" className="absolute bottom-0 left-[5px] top-3 w-0.5 bg-white/15">
+            <motion.div
+              style={{ scaleY: drawn }}
+              className="h-full origin-top bg-brand-yellow"
+            />
           </div>
-        </div>
+          {roles.map((role) => (
+            <li key={role.company} className="relative">
+              <motion.span
+                aria-hidden="true"
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true, margin: "0px 0px -30% 0px" }}
+                transition={{ type: "spring", stiffness: 260, damping: 14 }}
+                className="absolute -left-8 top-3 h-3 w-3 rounded-full bg-brand-yellow ring-4 ring-brand-black md:-left-12"
+              />
+              <Reveal>
+                <p className="text-white/70">{role.dates}</p>
+                <h3 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] md:text-4xl">
+                  {role.company}
+                </h3>
+                <p className="mt-2 text-lg">{role.role}</p>
+                <p className="mt-5 max-w-[42rem] text-lg leading-relaxed text-white/75">
+                  {role.summary}
+                </p>
+                <p className="mt-4 text-[15px] text-white/65">
+                  {role.technologies?.join(", ")}
+                </p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

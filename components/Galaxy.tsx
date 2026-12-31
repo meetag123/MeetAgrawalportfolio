@@ -47,6 +47,9 @@ export default function Galaxy({
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
 
+    const still = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     let width = 0;
     let height = 0;
     let pixelRatio = 1;
@@ -152,23 +155,38 @@ export default function Galaxy({
         context.shadowBlur = 0;
       }
 
+      frame = still ? 0 : window.requestAnimationFrame(draw);
+    };
+
+    const start = () => {
+      window.cancelAnimationFrame(frame);
+      previousTime = 0;
       frame = window.requestAnimationFrame(draw);
     };
 
-    const observer = new ResizeObserver(resize);
+    const observer = new ResizeObserver(() => {
+      resize();
+      if (still) start();
+    });
     observer.observe(canvas);
     resize();
+    // Stop drawing once the hero is scrolled away
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) start();
+      else window.cancelAnimationFrame(frame);
+    });
+    visibility.observe(canvas);
     if (mouseInteraction) {
       window.addEventListener("pointermove", handlePointerMove, {
         passive: true,
       });
       window.addEventListener("pointerleave", clearPointer);
     }
-    frame = window.requestAnimationFrame(draw);
 
     return () => {
       window.cancelAnimationFrame(frame);
       observer.disconnect();
+      visibility.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerleave", clearPointer);
     };

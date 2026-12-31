@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>http://localhost:3000/</loc>
-  </url>
+  <url><loc>https://meetportfolio-delta.vercel.app/</loc></url>
+  <url><loc>https://meetportfolio-delta.vercel.app/work</loc></url>
+  <url><loc>https://meetportfolio-delta.vercel.app/work/mangal-weds</loc></url>
+  <url><loc>https://meetportfolio-delta.vercel.app/work/client-portal</loc></url>
+  <url><loc>https://meetportfolio-delta.vercel.app/work/servirx</loc></url>
+  <url><loc>https://meetportfolio-delta.vercel.app/work/nuvano</loc></url>
+  <url><loc>https://meetportfolio-delta.vercel.app/work/magma-opd</loc></url>
+  <url><loc>https://meetportfolio-delta.vercel.app/work/inf-accounting</loc></url>
+  <url><loc>https://meetportfolio-delta.vercel.app/work/hydropod</loc></url>
 </urlset>

@@ -1,6 +1,6 @@
 # Meet Agrawal — Premium Developer Portfolio
 
-This repository is a Next.js + TypeScript portfolio scaffold built to a high-end, animated design system using Tailwind CSS, Framer Motion, GSAP and Lenis for smooth interactions.
+This repository is a Next.js + TypeScript portfolio scaffold built to a high-end, animated design system using Tailwind CSS and Framer Motion.
 
 Quick start
 
@@ -18,6 +18,6 @@ npm run dev
 
 Notes
 
-- The site uses `gsap` (ScrollTrigger) and `framer-motion` for animations.
-- Add your resume file to the project root as `Meet-Agrawal-Resume.pdf` or update the link in `components/About.tsx`.
+- Animations use `framer-motion`. Projects live in `data/projects.ts`, contact details in `data/profile.ts`, project screenshots in `public/projects`.
+- The CV is generated: edit `scripts/generate-resume.js`, then run `npm run generate:resume`.
 # MeetAgrawalportfolio

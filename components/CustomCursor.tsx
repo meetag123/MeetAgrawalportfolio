@@ -1,76 +1,58 @@
 "use client";
 import { useEffect, useState } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
 
+/** A ring that trails the real pointer and grows over anything clickable. */
 export default function CustomCursor() {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const reduceMotion = useReducedMotion();
+  const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  useEffect(() => {
-    const move = (e: MouseEvent) => setPos({ x: e.clientX, y: e.clientY });
-    const enter = () => setVisible(true);
-    const leave = () => setVisible(false);
-    window.addEventListener("mousemove", move);
-    window.addEventListener("mouseenter", enter);
-    window.addEventListener("mouseleave", leave);
-    const over = (e: Event) => {
-      const t = e.target as HTMLElement;
-      if (!t) return;
-      if (t.closest("a") || t.classList.contains("interactive"))
-        setExpanded(true);
-    };
-    const out = (e: Event) => setExpanded(false);
-    window.addEventListener("mouseover", over);
-    window.addEventListener("mouseout", out);
-    return () => {
-      window.removeEventListener("mousemove", move);
-      window.removeEventListener("mouseenter", enter);
-      window.removeEventListener("mouseleave", leave);
-      window.removeEventListener("mouseover", over);
-      window.removeEventListener("mouseout", out);
-    };
-  }, []);
+  const [active, setActive] = useState(false);
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const springX = useSpring(x, { stiffness: 420, damping: 34, mass: 0.5 });
+  const springY = useSpring(y, { stiffness: 420, damping: 34, mass: 0.5 });
 
-  // disable on touch devices
-  const isTouch =
-    typeof window !== "undefined" &&
-    ("ontouchstart" in window || navigator.maxTouchPoints > 0);
-  if (isTouch) return null;
+  useEffect(() => {
+    if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
+    setEnabled(true);
+    const move = (event: PointerEvent) => {
+      x.set(event.clientX);
+      y.set(event.clientY);
+      setVisible(true);
+      setActive(
+        event.target instanceof Element &&
+          Boolean(event.target.closest("a, button")),
+      );
+    };
+    const leave = () => setVisible(false);
+    window.addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", leave);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", leave);
+    };
+  }, [reduceMotion, x, y]);
+
+  if (!enabled) return null;
 
   return (
-    <>
-      <div
-        style={{
-          position: "fixed",
-          left: pos.x - 4,
-          top: pos.y - 4,
-          width: 8,
-          height: 8,
-          borderRadius: 999,
-          background: "#FFD400",
-          boxShadow: "0 0 18px rgba(255,212,0,0.9)",
-          pointerEvents: "none",
-          zIndex: 9999,
-          transform: "translate3d(0,0,0)",
-          opacity: visible ? 1 : 0,
-        }}
+    <motion.div
+      aria-hidden="true"
+      style={{ x: springX, y: springY }}
+      animate={{ opacity: visible ? 1 : 0 }}
+      className="pointer-events-none fixed left-0 top-0 z-[100] mix-blend-difference"
+    >
+      <motion.div
+        animate={{ scale: active ? 1.7 : 1 }}
+        transition={{ type: "spring", stiffness: 300, damping: 22 }}
+        className="-ml-4 -mt-4 h-8 w-8 rounded-full border border-white/70"
       />
-      <div
-        style={{
-          position: "fixed",
-          left: pos.x - (expanded ? 34 : 16),
-          top: pos.y - (expanded ? 34 : 16),
-          width: expanded ? 68 : 32,
-          height: expanded ? 68 : 32,
-          borderRadius: 999,
-          background: "rgba(255,212,0,0.08)",
-          border: "1px solid rgba(255,212,0,0.18)",
-          pointerEvents: "none",
-          zIndex: 9998,
-          transition:
-            "width 180ms, height 180ms, left 180ms, top 180ms, opacity 180ms",
-          opacity: visible ? 1 : 0,
-        }}
-      />
-    </>
+    </motion.div>
   );
 }

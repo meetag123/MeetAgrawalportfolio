@@ -1,6 +1,8 @@
 "use client";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { profile } from "../data/profile";
+import Reveal from "./Reveal";
 
 export default function Contact() {
   const reduceMotion = useReducedMotion();
@@ -30,48 +32,33 @@ export default function Contact() {
     <motion.section
       id="contact"
       animate={{
-        backgroundColor: highFiveLanded ? "#FFD400" : "#050505",
-        color: highFiveLanded ? "#050505" : "#FFFFFF",
+        backgroundColor: highFiveLanded ? "#FFD400" : "#0a0a0b",
+        color: highFiveLanded ? "#0a0a0b" : "#FFFFFF",
       }}
       transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }}
-      className="overflow-hidden bg-[#050505] py-16 text-white md:py-24"
+      className="overflow-hidden bg-[#0a0a0b] pb-10 pt-20 text-white md:pt-32"
     >
-      <div className="container mx-auto px-6 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.45 }}
-          className={`mb-5 inline-flex rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wide ${highFiveLanded ? "border-black/70" : "border-white/70"}`}
-        >
-          Start a project with us
-        </motion.p>
-        <motion.h3
-          initial={{ y: 18, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.5, delay: 0.08 }}
-          className="mx-auto max-w-4xl text-4xl font-extrabold leading-tight md:text-6xl"
-        >
-          LET'S BUILD SOMETHING GREAT.
-        </motion.h3>
-        <motion.p
-          initial={{ y: 10, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.45, delay: 0.15 }}
-          animate={{
-            color: highFiveLanded
-              ? "rgba(0,0,0,0.7)"
-              : "rgba(255,255,255,0.72)",
-          }}
-          className="mt-4 text-base md:text-lg"
-        >
-          Reach out to start a project or discuss opportunities.
-        </motion.p>
+      <div className="wrap text-center">
+        <Reveal>
+          <h2 className="mx-auto max-w-4xl font-display text-[clamp(2.75rem,7.5vw,6rem)] font-bold leading-[0.98] tracking-[-0.045em]">
+            Let&apos;s build something great.
+          </h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed">
+            Tell me what you need and when you need it. We can start
+            with an email or a short call.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-lg font-semibold">
+            <a href={`mailto:${profile.email}`} className="link-draw">
+              {profile.email}
+            </a>
+            <a href={profile.phoneHref} className="link-draw">
+              {profile.phone}
+            </a>
+          </div>
+        </Reveal>
         <div
           ref={highFiveRef}
-          className="relative left-1/2 mt-4 h-[190px] w-screen -translate-x-1/2 sm:h-[245px] md:mt-0 md:h-[320px]"
+          className="relative left-1/2 mt-4 h-[190px] w-screen -translate-x-1/2 sm:h-[245px] md:mt-12 md:h-[320px]"
         >
           <motion.img
             src="/left-hand-bear.webp"
@@ -122,7 +109,7 @@ export default function Contact() {
             className="absolute right-0 top-1/2 z-10 h-auto w-1/2"
           />
           <motion.a
-            href="mailto:agrawalmeet659@gmail.com"
+            href={`mailto:${profile.email}`}
             initial={
               reduceMotion
                 ? false
@@ -145,13 +132,13 @@ export default function Contact() {
             }
             whileHover={{
               scale: 1.08,
-              backgroundColor: "#050505",
+              backgroundColor: "#0a0a0b",
               color: "#FFD400",
             }}
             whileTap={{ scale: 0.94 }}
             className="absolute left-1/2 top-1/2 z-20 flex h-[76px] w-[76px] cursor-pointer items-center justify-center rounded-full bg-white text-xs font-extrabold text-black shadow-xl transition-colors hover:bg-black hover:text-brand-yellow focus-visible:bg-black focus-visible:text-brand-yellow sm:h-[92px] sm:w-[92px] sm:text-sm"
           >
-            LET'S GO!
+            Let&apos;s go!
           </motion.a>
         </div>
       </div>
